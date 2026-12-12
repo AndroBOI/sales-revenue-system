@@ -1,73 +1,33 @@
-# React + TypeScript + Vite
+# Sales Revenue System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A desktop app for recording business revenue and expenses, tracking profit, and reviewing financial performance over time. It runs locally with Electron and stores data in SQLite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Daily revenue entries with notes and categorized expenses
+- Everyday, one-time, and date-range expenses
+- Fixed expenses that are prorated across their active date range
+- Dashboard with revenue, expense, profit, and trend summaries
+- Daily, weekly, monthly, and yearly analytics with charts
+- Entry history and exportable reports (PDF)
+- Manage fixed expenses and corporate tax settings
+- Local database storage; no separate API server is required
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Desktop:** Electron 40
+- **Frontend:** React 19, TypeScript, Vite 7, React Router
+- **Styling and UI:** Tailwind CSS 4, Radix UI, shadcn-style components, Lucide
+- **Charts:** Recharts
+- **Local database:** SQLite with `better-sqlite3`
+- **Build and packaging:** electron-builder
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+src/       React application, pages, components, and UI helpers
+electron/  Electron main process, preload bridge, and database seed script
+build/     Packaging assets
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The app pages are Dashboard, Analytics, Entry, History, Settings, and Export. The Electron main process owns database access and exposes selected operations to the frontend through the preload bridge.
